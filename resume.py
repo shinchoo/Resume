@@ -150,7 +150,8 @@ st.markdown('''
 ## Freelance Projects
 ''')
 
-txt('**OneCoffee.io – Full-Stack Marketing & CRM Web Application**')
+txt('**OneCoffee.io**',
+   'Full-Stack Marketing & CRM Web Application')
 st.markdown('''
 - Designed and deployed a production marketing website and password-protected admin CRM (Supabase / PostgreSQL, Google Apps Script), syncing inquiry status from public forms to admin views through database triggers without a dedicated server
 ''')
