@@ -43,6 +43,9 @@ st.markdown("""
         <a class="nav-link" href="#work-experience">Work Experience</a>
       </li>
       <li class="nav-item">
+        <a class="nav-link" href="#academic-projects">Freelance Projects</a>
+      </li>
+      <li class="nav-item">
         <a class="nav-link" href="#academic-projects">Academic Projects</a>
       </li>
       <li class="nav-item">
