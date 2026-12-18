@@ -95,38 +95,37 @@ st.markdown('''
 txt('**Data Scientist & Buyer**, General Motors',
     '2025-Present')
 st.markdown('''
-- Led strategic sourcing of $900M+ in annual transportation spend across intercontinental trucking and air freight, managin end-to-end RFQ, supplier evaluation, and contract negotiation across 3 bidding rounds
-- Reduced Annual Procurement Value (APV) by 5% versus prior contracts while maintaining operational continuity, generating multimillion-dollar transportation cost savings through sourcing optimization and negotiation strategy
-- Developed automated API-based logistics data pipelines integrating real-time provider operational data into internal databases on hourly refresh schedules, enabling scalable transportation analytics and monitoring
-- Engineered interactive Streamlit decision-support application automating transportation change request analysis, route visualization, market benchmark comparison, and APV impact forecasting through contract expiration
-- Developed Power BI freight spend governance dashboards to monitor invoice-level trnasportation spend, identify contract leakage, and compare realized spend against contracted APV expectations
-            
+- Developed an air-freight invoice anomaly detection system, rebuilding contract rate logic in a SQL-to-Python pipeline that reprices $41M in billing (three-segment min-max caps, dimensional-weight conversion, FX normalization) to produce an auditable actual-vs-contract residual on every invoice 
+- Engineered 27 features (contract-deviation residuals, cost-per-kg spreads, lane-normalized accessorial mix, rare-code and duplicate flags) and deployed a scikit-learn Isolation Forest that screens the full invoice population instead of a sample, surfacing overbilling that sample-based audit missed and recovering ~$230K to date 
+- Designed a closed-loop audit workflow (Power Automate, SharePoint, Delta tables) that routes a weekly model-ranked queue to the external audit team, writes confirmed recoveries back as training labels, and embeds randomized control slots to measure model lift against random selection 
+- Built a market-adjusted benchmarking framework for inbound international air freight, matching contract rates on 8 strategic lanes into the U.S. (e.g., ICN–ORD, PVG–ORD) to IATA CargoIS lane-level indices; re-bid lanes priced 15% below market vs. a ~10% historical renewal baseline (5 pp improvement), about $700K in cost avoidance 
+- Productionized the pipeline on Azure Databricks with CI/CD (GitHub Actions, Databricks Asset Bundles, pytest), isolated dev/prod environments, service-principal jobs, and idempotent Delta tables, replacing a laptop-dependent weekly process with an automated, team-owned system 
+- Built a Streamlit decision-support app for transportation change requests (route visualization, market benchmarking, APV impact forecasting through contract expiration) and Power BI dashboards tracking invoice-level spend and contract leakage against contracted APV 
+- Quantified the causal cost of the 2026 Hormuz disruption on inbound air freight with an event-study DiD (Gulf-routing exposure as dose)       
 ''')
 
 txt('**Data Scientist/Analytics**, KLA Corporation',
     '2022-2025')
 st.markdown('''
-- Developed and deployed a logistic regression model using Python and Snowflake SQL to classify over 5M misclassified product parts with 95% accuracy, increasing operational efficiency by 30% and generating $1.2M+ in annual savings
-- Automated daily DHL shipping data ingestion pipeline by engineering Python scripts utilizing pysftp and snowflake-connector, transffering and loading files via SFTP into Snowlfkae data warehouse, reduced data processing time by 84%, accelerating access for 100+ business and analytics stakeholders
-- Engineered data pipelines and 15+ interactive Power BI dashboards utilizing Python (pandas, matplotlib) and Power Query, optimizing data flows and visualization processes to achieve 50% increase in effiency across 10 business units
-- Built ETL pipelines with Python, Spark, and SQL to unify ENOVIA, SAP, and Snowflake data, automating BOM reports and cutting Engineering Change Order cycle time by 50%
-- Performed A/B testing using Python (KS-test via scipy) and SQL to compare manufacturing tool waivers, generating data-driven solutions that improved non-conformance metrics by $1.2M+ per year            
+- Developed and deployed a logistic regression classifier (Python, Snowflake SQL) that corrected 5M+ misclassified product part records at 95% accuracy, generating $1.2M+ in annual savings and a 30% operational efficiency gain 
+- Ran A/B tests comparing manufacturing tool-waiver groups, using t-tests for mean differences and two-sample Kolmogorov–Smirnov tests for distribution shifts (SciPy, SQL), producing data-driven recommendations that improved non-conformance metrics by $1.2M+ per year 
+- Built ETL pipelines (Python, Spark, SQL) unifying ENOVIA, SAP, and Snowflake data to automate BOM reporting, cutting Engineering Change Order cycle time by 50% 
+- Automated daily DHL shipment ingestion via SFTP into Snowflake (pysftp, Snowflake connector), reducing processing time by 84% for 100+ business and analytics stakeholders 
+- Delivered 15+ Power BI dashboards on Python and Power Query data flows, achieving a 50% efficiency gain across 10 business units            
 ''')
 
 txt('**Data Analyst Intern**, Quicken Loans (Rocket Mortgage)',
     '2021-2021')
 st.markdown('''
-- Developed a time series forecasting model using XGBoost in Python, integrating external economic indicators from U.S Bureau of Labor Statistics APIs to accurately predict loan approval rates and monthly authorization volumes
-- Developed an interactive Power BI Dashboard, utilizing automated Python-SQL ETL workflows to visualize daily production KPIs and forbearance trends, supporting leadership decisions for $30M+ in daily revenue streams
-- Facilitated project goal-setting and mentored intern teams in Python-based analytics and data visualization, delivering cross-functional insights to executive-level reporting
+- Built an XGBoost time-series forecasting model with U.S. Bureau of Labor Statistics indicators (via API) to predict loan approval rates and monthly authorization volumes 
+- Developed a Power BI dashboard on automated Python-SQL ETL tracking daily production KPIs and forbearance trends for leadership decisions on $30M+ in daily revenue 
 ''')
 
 txt('**Sergeant/Squad Leader**, U.S. Army (Active Duty)',
     '2015-2019')
 st.markdown('''
-- Managed operational budgeting and cost estimation for logistics, equipment, and personnel across 7 major training programs, leveraing quantitative planning models in Excel to optimize resource allocation and reduce excess spend
-- Automated daily and monthly personnel and financial reporting across 8 units by developing custom Excel VBA scripts, streamlining report generation and integration into Word for weekly Commander briefings; decreased manual workload by 70%
-- Mentored and led a team of 8 soldiers, designing and executing targeted training programs in leadership, tactical skills, and resilience; improved overall physical readiness and mission effectiveness
+- Managed budgeting and cost estimation for logistics, equipment, and personnel across 7 major training programs using Excel-based quantitative planning models 
+- Automated personnel and financial reporting across 8 units with Excel VBA, cutting manual workload by 70%; led and mentored a team of 8 soldiers 
 ''')
 
 #####################
@@ -146,7 +145,15 @@ st.markdown('''
 - Developed a movie sentiment classifier achieveing 69.4% accuracy and 0.67 F1 by engineering BERT plot feature and training ensemble models (XGBoost, Random Forecast, Logistic Regression) with hyperparamete optimization in Python
 - Clustered movies by themes, raising sillhouette score to 0.46 by applying TF-IDF, KMeans, and UMAP - revealing genre-driven structures within the dataset
 ''')
+#####################
+st.markdown('''
+## Freelance Projects
+''')
 
+txt('**OneCoffee.io – Full-Stack Marketing & CRM Web Application**')
+st.markdown('''
+- Designed and deployed a production marketing website and password-protected admin CRM (Supabase / PostgreSQL, Google Apps Script), syncing inquiry status from public forms to admin views through database triggers without a dedicated server
+''')
 #####################
 st.markdown('''
 ## Skills
